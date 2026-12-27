@@ -29,7 +29,7 @@ In a session on the repository, say "setup" and stay for it. It asks a few quest
 - It reports "Ready" with anything only you can check and anything worth fixing, or "Not ready" with a table of what is missing, why it matters and where to fix it.
 - When the repository is ready and the project has no issues yet, it offers a first ticket.
 
-Setup remembers nothing between runs, so say "setup" again after fixing a row, or whenever you want to know whether the repository is still ready. A re-run on a ready repository changes nothing.
+Setup remembers nothing between runs, so say "setup" again after fixing a row, or whenever you want to know whether the repository is still ready. A re-run on a ready repository changes nothing, though it offers the New work section when the file lacks it.
 
 ## What setup checks, and what it leaves to you
 
@@ -50,7 +50,7 @@ It leaves to you:
 
 **The statuses.** The skills move issues through Backlog, Todo, In Progress, In Review and Done. A team with renamed statuses works as long as the equivalents exist, such as "Ready" for Todo; setup reports a missing one and says to add it in the team's workflow settings.
 
-**The instructions file** (`AGENTS.md`, or `CLAUDE.md` if that is what you use) says how to install, run, test and lint, how the app deploys, where to check it live, and which Linear team and project to use. It also suggests the idea-ship plugin for new work, so an agent asked for a feature, a fix or a release knows the skills are there without you naming them. That part is a suggestion: you can drop it from the draft, and a file without it does not hold back a Ready. `build` reads the file in preflight and runs the tests as its baseline, so without a test command it cannot prove its changes; `ship` follows its deploy section. The skills name no platform of their own, so this file is where your platform choices live. Setup proposes no file until a test command works, because `build` runs the suite once before changing anything, as the baseline.
+**The instructions file** (`AGENTS.md`, or `CLAUDE.md` if that is what you use) says how to install, run, test and lint, how the app deploys, where to check it live, and which Linear team and project to use. It also suggests the idea-ship plugin for new work, so an agent asked for a feature, a fix or a release knows the skills are there without you naming them. That part is a suggestion: you can decline it, and a file without it does not hold back a Ready. `build` reads the file in preflight and runs the tests as its baseline, so without a test command it cannot prove its changes; `ship` follows its deploy section. The skills name no platform of their own, so this file is where your platform choices live. Setup proposes no file until a test command works, because `build` runs the suite once before changing anything, as the baseline.
 
 **The deploy.** `ship` watches the deploy after a merge and checks the result live. For that it needs hosting that deploys on merge to the default branch and, ideally, builds a preview per pull request so `build` can record the preview link. Without it, `ship` merges and reports "merged, not deployed". Native apps have no deploy to watch; `ship` says so and closes out on the merge.
 

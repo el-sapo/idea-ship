@@ -7,7 +7,7 @@ The plugin version lives in `plugins/idea-ship/.claude-plugin/plugin.json`, `.co
 The instructions file `setup` proposes now suggests this plugin for new work.
 
 - Setup: the template has a New work section, a suggestion to use the skills for a feature, a fix or a release when the session has them. An existing file without it gets the section proposed like any other missing one, as added lines in a pull request the owner merges.
-- Setup: the section is optional. The owner can drop it from the draft, and a file without it is still ready.
+- Setup: the section is optional. The owner can decline it, and a file without it is still ready.
 
 ## 0.6.2 (2026-11-22)
 
