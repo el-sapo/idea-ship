@@ -32,7 +32,7 @@ Three rules hold throughout:
 - **GitHub access in the session** that runs the skills, able to push a branch and open a pull request on your repository.
 - **Linear, optional.** With a Linear connector in the session, the issue is the thread: every skill reads from it and writes back to it, using the default statuses (Backlog, Todo, In Progress, In Review, Done) or your team's names for them. Without it, the chat is the thread: each skill gives you its text to paste and says nothing was saved, and `feature` cannot run.
 - **Hosting that deploys on merge, optional.** With it, `ship` watches the deploy and checks the live result. Without it, `ship` says "merged, not deployed" and stops there.
-- **An `AGENTS.md` (or `CLAUDE.md`) in the repository** that says how to install, run, test and lint, how the app deploys and where to check it live. The skills read it and follow it, and name no platform of their own.
+- **An `AGENTS.md` (or `CLAUDE.md`) in the repository** that says how to install, run, test and lint, how the app deploys and where to check it live. The skills read it and follow it, and name no platform of their own. The one `setup` drafts also suggests this plugin for new work.
 
 Say "setup" once in the repository. It checks all of the above, proves the commands by running them, proposes `AGENTS.md` as a pull request you merge, and tells you what is missing and where to fix it.
 

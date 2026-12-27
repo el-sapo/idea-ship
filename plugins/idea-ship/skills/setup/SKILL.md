@@ -13,7 +13,7 @@ Five principles explain the rules below:
 
 - **The instructions file is the owner's.** Every later agent obeys it, so a change to it is a change to every agent. Setup drafts and proposes; the file reaches the repo only through a pull request the owner merges.
 - **Verify connections, never create them.** Accounts, integrations and permissions are the owner's to grant. Setup proves what works and says exactly what is missing and where to connect it.
-- **Stateless and safe to re-run.** Setup remembers nothing between runs, so every run checks everything again from the repo, the tracker and the connections. A re-run on a ready repo changes nothing, and no run duplicates a project, a branch, a pull request or a ticket.
+- **Stateless and safe to re-run.** Setup remembers nothing between runs, so every run checks everything again from the repo, the tracker and the connections. A re-run on a ready repo changes nothing, except that it offers the New work section when the file lacks it (section 5), and no run duplicates a project, a branch, a pull request or a ticket.
 - **Ask only what the repo cannot say.** Files answer most questions. The owner is asked only for what no file can tell, which is usually how the app reaches users and where to check it live.
 - **Evidence, not claims.** A command goes in the instructions file only if setup ran it and saw it work. One it could not find, or that failed, is reported as missing, never guessed.
 
@@ -75,7 +75,7 @@ Every later agent obeys this file, so only the owner changes it. That is why set
 
 The file is `AGENTS.md` at the root, or `CLAUDE.md` when that is what the repo uses. When `CLAUDE.md` only points to `AGENTS.md`, the file is `AGENTS.md`.
 
-The template. Its sections are what `build` reads in preflight and what `ship` follows after a merge:
+The template. Its sections are what `build` reads in preflight and what `ship` follows after a merge, plus New work, which tells an agent that never heard of these skills that they are there:
 
 ````markdown
 # <repository name>
@@ -100,12 +100,17 @@ How the app reaches users: the hosting deploys <the default branch> on merge and
 ## Check live
 The URL or health endpoint to load after a deploy, and what a healthy answer looks like. Or: nothing to check yet.
 
+## New work
+A suggestion, not a requirement: for something new (a feature, a fix, a release), use the idea-ship plugin when the session has it. `ideate` takes a new idea, `spec` the option the owner picks, `build` an issue with a spec, and `ship` a pull request the owner approves. Questions and small tweaks do not need it.
+
 ## Tracker
 Linear team: <name> · Project: <name>
 Statuses: the defaults, or the team's names for them when they differ.
 ````
 
-Each section holds a command setup ran and saw work, an answer the owner gave, or a plain statement that the repo has none. A section setup could not prove is left out, never filled with a guess.
+Each section holds a command setup ran and saw work, an answer the owner gave, or a plain statement that the repo has none. A section setup could not prove is left out, never filled with a guess. New work is the exception: it is fixed text with nothing to prove, so copy it as it is, translated when the file is in another language.
+
+**New work is only a suggestion.** Keep it worded as one. The owner can decline it, in a new file or an existing one, and then it goes under Recommended in one line; when it was the only section to add, open nothing. A file without it is not a gap: it never makes a repository "Not ready" and gets no row in the report's table (section 7). It counts as covered when the file already points new work to these skills, as a suggestion or as a rule.
 
 **Not without a test command.** When the Test section could not be proven, propose nothing yet. Without one, `build` has no baseline and cannot prove its changes, and a file that lacks it would look finished. The report names the gap, and the run after it is fixed proposes the whole file.
 
@@ -133,7 +138,7 @@ Owner checks: <what only the owner can see, such as the tracker's link to the co
 Recommended: <connect Linear, when the session has no tracker>, <branch protection rule, or "not checked">, <anything else worth fixing>
 ```
 
-When the only thing left is setup's own pull request, the line starts "Ready when you merge <link>".
+When the only thing left is setup's own pull request, the line starts "Ready when you merge <link>". When that pull request adds only New work, the repository is ready without it: the line starts "Ready", and the link goes under Recommended.
 
 Otherwise say "Not ready" and give a table with one row per gap:
 
