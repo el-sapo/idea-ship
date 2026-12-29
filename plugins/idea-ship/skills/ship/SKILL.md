@@ -1,18 +1,18 @@
 ---
 name: ship
-description: 'Use when the user approves work in review and says "ship it", "ship ABC-12", "merge it" or "go ahead": merge the pull request, confirm the deploy, close the Linear issue and say what comes next.'
+description: 'Use when the user approves work in review and says "ship it", "ship ABC-12", "merge it" or "go ahead": merge the pull request, confirm the deploy, close the issue and say what comes next.'
 ---
 
 # Ship
 
-The user reviewed the pull request and the report on the Linear issue and said yes. Merge it, make sure what was merged is live and working, close the issue, and tell them what comes next.
+The user reviewed the pull request and the report on the issue and said yes. Merge it, make sure what was merged is live and working, close the issue, and tell them what comes next.
 
 Four principles explain the rules below:
 
 - **The approval covers one pull request.** It does not cover other pull requests, and it never covers going around the repo's protections.
 - **Merging is the deploy.** If the repo deploys on merge, you watch it happen. You never deploy by hand, run a migration by hand or touch production data, so you need no production credentials.
 - **Evidence, not claims.** "Live" means you saw the deploy succeed and looked at the result.
-- **The Linear issue is the thread.** What shipped, and what comes next, is written on the issue.
+- **The issue is the thread.** What shipped, and what comes next, is written on the issue.
 
 ## 1. Find the work
 
@@ -45,7 +45,7 @@ If one does not hold, do not merge. Say which one and what would fix it. Two cas
 
 Merge with the method the repo uses, and squash when the repo allows it and has no convention. Into a feature branch, merge with a merge commit whatever the repo's habit, as `feature` does: a later step was built on this branch, and a squash would bring its commits back as a duplicate. Never force a merge, never use admin rights to skip a protection, and never merge into anything but the pull request's base branch. Delete the branch if that is the repo's habit.
 
-Then confirm the commits reached the base: `git merge-base --is-ancestor <head> <base>`. The pull request's merged state is not proof, and neither is Linear moving the issue to Done, since its GitHub sync counts a merge into any branch.
+Then confirm the commits reached the base: `git merge-base --is-ancestor <head> <base>`. The pull request's merged state is not proof, and neither is the tracker moving the issue to Done, since a tracker's sync with the code host can count a merge into any branch.
 
 ## 4. Watch it go live
 
@@ -65,7 +65,7 @@ A failed deploy or a failed live check is the one thing to be loud about here. I
 4. Post the close-out comment in its failed form (below) and leave the issue In Review. If the integration already moved it to Done, move it back. Do not announce the next sub-issue as unblocked.
 5. Ping right away with what failed, what users see, and the revert pull request.
 
-## 6. Close out on Linear
+## 6. Close out on the issue
 
 Post one comment from this template and set the issue to Done if the integration has not already. Drop a section that has nothing in it.
 
@@ -102,4 +102,8 @@ Factory notes are how the process improves. Write them whenever something cost t
 
 End with a message short enough for a phone notification: what shipped, the live link, and what comes next, for example that the next sub-issue is unblocked and they can say "code" with its identifier.
 
-If Linear is not connected, the chat replaces the issue: give the close-out ready to paste and say so in the ping.
+## Where the issue lives
+
+The instructions file's Tracker section names it: a tracker the session is connected to, or local files. With local files, an issue is one Markdown file in the folder that section names (`issues/` when it names none), called `<identifier>-<slug>.md`, with a `Status:` line at the top; a comment is a dated section added at the end, and a sub-issue is its own file that names its parent. Commit the file on the issue's branch and push it, so the next session finds it there and the merge brings it to the default branch with the code. When the file has no Tracker section, use the tracker the session can reach, otherwise local files.
+
+A tracker problem never stops the skill. When the tracker cannot be reached or refuses a write (not connected, a plan's limit), carry on with local files and say so in the ping. With local files, add the close-out and the Done status to the issue's file on its branch before the merge, so they land with the code; what is only known after the merge (the deploy, the live check) goes in the ping. With no way to write it at all, give the close-out ready to paste and say so in the ping.

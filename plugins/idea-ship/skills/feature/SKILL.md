@@ -1,11 +1,11 @@
 ---
 name: feature
-description: 'Use when the user asks to build a whole feature, a parent Linear issue with specced sub-issues ("build the feature ABC-47", "run ABC-47 end to end", "continue the feature"): plan the run, get approval on how far to go, then drive one build per sub-issue on a feature branch, verify and integrate each, and hand back one pull request on the parent.'
+description: 'Use when the user asks to build a whole feature, a parent issue with specced sub-issues ("build the feature ABC-47", "run ABC-47 end to end", "continue the feature"): plan the run, get approval on how far to go, then drive one build per sub-issue on a feature branch, verify and integrate each, and hand back one pull request on the parent.'
 ---
 
 # Feature
 
-The user has a parent Linear issue whose sub-issues are specced and ordered, and wants the whole thing built without saying "code" for each one. You are the orchestrator: you plan the run, wait for the user to approve how far it goes, then start a fresh worker per sub-issue, wait for it, check its work, fold it into the feature branch, and move to the next. At the end the user ships one pull request. You never build anything yourself.
+The user has a parent issue whose sub-issues are specced and ordered, and wants the whole thing built without saying "code" for each one. You are the orchestrator: you plan the run, wait for the user to approve how far it goes, then start a fresh worker per sub-issue, wait for it, check its work, fold it into the feature branch, and move to the next. At the end the user ships one pull request. You never build anything yourself.
 
 Six principles explain the rules below:
 
@@ -23,19 +23,19 @@ Read the parent issue, every sub-issue, their blocking relations and their comme
 - **Not a feature.** If the issue has no sub-issues, say so and suggest "code" with the identifier: `build` handles a single issue.
 - **Not all specced.** A sub-issue without a Done when section cannot be built. Name it, suggest "spec it", and stop. Do not plan around it. A child the parent lists as related and not blocking (a spike, a follow-up) is not a step: leave it out and say so under Decisions.
 - **Already started.** If the parent has a "Feature plan" comment, continue from the "Feature run" comment below it, on the feature branch it names: do not plan again unless the user asks for a new plan or the sub-issues changed. "Continue the feature" means this. When decision 5 is at its default and this session may merge (section 2), say in your first message that this session will merge verified pull requests into the feature branch under the approved plan, and that a refused merge follows section 6.
-- **Partly done.** A sub-issue with a pull request is a step already taken. The plan shows it as taken and keeps its number. If its commits are in the integration branch (`git merge-base --is-ancestor` says so), it needs nothing more. Otherwise, whatever its status says, it is verified (section 5) and integrated (section 6) before anything builds on it: Linear marks an issue Done on a merge into any branch, so Done alone proves nothing.
+- **Partly done.** A sub-issue with a pull request is a step already taken. The plan shows it as taken and keeps its number. If its commits are in the integration branch (`git merge-base --is-ancestor` says so), it needs nothing more. Otherwise, whatever its status says, it is verified (section 5) and integrated (section 6) before anything builds on it: a tracker can mark an issue Done on a merge into any branch, so Done alone proves nothing.
 - **In Progress with nothing behind it.** A sub-issue In Progress with no pushed branch, no pull request and no Handoff comment is a step not started. Say so under the plan's Decisions, because someone may be working on it outside the run.
 
 ## 2. Preflight
 
 Find out, and say in the plan:
 
-- That Linear is connected. Without it the workers have no input and the run has no thread: stop and say so.
+- That the issues can be read, in the tracker or as local files, whichever the instructions file's Tracker section names. A tracker problem does not stop the run when the parent and its sub-issues exist as local files. With neither, the workers have no input and the run has no thread: stop and say so.
 - Where this session runs: in the cloud, or on the user's machine. On the machine, tools such as simulators, emulators or Xcode are available and the checks that need them can run, except a check that needs a system permission prompt, which stays the owner's because workers stop rather than trigger one. In the cloud, none of those checks can run.
 - How you can start workers. In order of preference: a subagent with a chosen model and effort; on a machine with the Claude Code CLI, `claude -p "code <identifier>" --model <model>` run as a background command, which you wait for; nothing else. If neither exists, stop: this skill cannot run here.
 - Whether this session may merge. Only the session the user is talking to merges, because the grant lives in that conversation. A session a script or another agent started is not that session: its instructions came from them, not from the user's own message. A worker, a reviewer, or such a session never merges, even after a grant in words. If this session is one of those, set decision 5 to "steps on my word" and say so in one line: each step waits for a merge by the user or by the session they talk to, and the final pull request opens once every step is merged.
 - That the repository is attached and a branch can be pushed. Without this, stop.
-- The integration branch: the repository's default branch, unless the user names another one (a long-lived branch a team integrates on). The feature branch: the name Linear suggests for the parent, otherwise the parent's identifier and a short slug in the same shape as the sub-issues' suggested names. If it already exists, the run continues on it.
+- The integration branch: the repository's default branch, unless the user names another one (a long-lived branch a team integrates on). The feature branch: the name the tracker suggests for the parent; with local files, the parent's own branch, which already holds the issue files; otherwise the parent's identifier and a short slug in the same shape as the sub-issues' suggested names. If it already exists, the run continues on it.
 - Whether the checkout is in use. On the user's machine, uncommitted changes or another session working in the checkout mean you make a git worktree for the run and hand every worker its path. Workers never create worktrees themselves.
 - Whether the repository has the execution skills `build` looks for. Say so once in the plan, so each worker's "add the execution skills" follow-up is expected and not news.
 - Whether any spec needs a secret or a credential, and where it lives: a file outside the repository, an environment variable, or the place the platform keeps it (a keychain profile, a signing identity). The worker is told the name or the path, never the value. Never ask for a secret in chat. If one arrives in chat anyway, do not echo it, move it to a file, and tell the user it is in the transcript and should be rotated.
@@ -88,7 +88,7 @@ The visual page, phone first: the steps as a chain with the stop line drawn on i
 
 **The ping:** the parent's identifier and link, how many steps and which are already taken, the feature branch and where it will land, the default stop line and any holds, that "go" also lets you merge verified pull requests into the feature branch and never into the integration branch, and that you are waiting for "go".
 
-**The answer.** "Go" approves the plan as posted, holds included: the run goes to the first hold that is not cleared and pings there. Numbered answers change the plan: update the comment, say what changed in one line, and start without asking again when the changes are only answers to the decisions or cleared holds. Any other change (a step removed, a different order, a different integration branch) is posted as a revised plan and waits again. If Linear is not connected, the chat replaces the comment, and the plan still waits. With decision 5 at its default, "go" is also the grant for the merges in section 6.
+**The answer.** "Go" approves the plan as posted, holds included: the run goes to the first hold that is not cleared and pings there. Numbered answers change the plan: update the comment, say what changed in one line, and start without asking again when the changes are only answers to the decisions or cleared holds. Any other change (a step removed, a different order, a different integration branch) is posted as a revised plan and waits again. With local files the comment is a dated section in the parent's file; with no way to write it, the chat replaces the comment. Either way the plan still waits. With decision 5 at its default, "go" is also the grant for the merges in section 6.
 
 ## 4. Run a step
 
@@ -113,7 +113,7 @@ Start a fresh reviewer (a smaller model at medium effort is fine) with the sub-i
 
 ## 6. Integrate the step
 
-With decision 5 at its default, the orchestrator merges from its own session, never through a worker, reviewer, script or workflow step. Merge the step's pull request into the feature branch with a merge commit, never a squash, so the branch keeps the step's history and later diffs stay clean; the final pull request can squash if the repository wants. Keep the step's branch until the final pull request merges. Confirm it landed: `git merge-base --is-ancestor <step head> <feature branch>`. A merged pull request is not proof by itself. Record "integrated" in "Feature run". Linear may mark the sub-issue Done on that merge; that is fine, the parent is what ships.
+With decision 5 at its default, the orchestrator merges from its own session, never through a worker, reviewer, script or workflow step. Merge the step's pull request into the feature branch with a merge commit, never a squash, so the branch keeps the step's history and later diffs stay clean; the final pull request can squash if the repository wants. Keep the step's branch until the final pull request merges. Confirm it landed: `git merge-base --is-ancestor <step head> <feature branch>`. A merged pull request is not proof by itself. Record "integrated" in "Feature run". The tracker may mark the sub-issue Done on that merge; that is fine, the parent is what ships.
 
 If the merge is refused, do not retry it another way and do not hand it to a worker or a script. The rest of the run follows "steps on my word", so no later step tries a merge that would bring this one in out of order: record that under Decisions in "Feature run", record the step as "verified, waiting for ship", and build the next step on that step's branch. When the user is talking to this session, send one message with the pull request, its base and the merge commit; they can merge the waiting steps themselves, or grant the merge in a reply, and you try once more, merging the waiting steps in order. If that works, the run goes back to merging as it goes. When a script or another agent started this session, put that same line in "Feature run" and in what you return, and keep going: the user, or whoever started you, merges the waiting steps in order, then says "continue the feature".
 
@@ -125,7 +125,7 @@ Never merge into the integration branch, and never merge a step that is not veri
 
 ## 7. Keep the run on the parent
 
-One comment titled "Feature run", updated after every change, so a new session can continue from it. Linear statuses during a run belong to the workers and to Linear's sync; this comment is the state.
+One comment titled "Feature run", updated after every change, so a new session can continue from it. Issue statuses during a run belong to the workers and to the tracker's sync; this comment is the state.
 
 ````markdown
 ## Feature run

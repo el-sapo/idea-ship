@@ -1,6 +1,6 @@
 # Idea Ship
 
-A lean software factory for solo builders and small teams: six skills that take a spoken idea to a merged pull request, with the Linear issue as the thread and you stepping in at most four times per ticket.
+A lean software factory for solo builders and small teams: six skills that take a spoken idea to a merged pull request, with the issue as the thread, in any tracker or as local files, and you stepping in at most four times per ticket.
 
 ## The loop
 
@@ -15,7 +15,7 @@ A lean software factory for solo builders and small teams: six skills that take 
 | `ship` | "ship ABC-12" | a merge, a live check, a close-out with factory notes | Done |
 | `feature` | "build the feature ABC-47" | a plan you approve, then a feature branch with each verified step merged in, a run comment, and one final pull request with its report | In Review |
 
-Every skill ends with a message short enough for a phone notification that says what to do next. The skills answer to plain words; `/idea-ship:ideate` and friends work too. `ABC-12`, `ABC-47` and `main` are example identifiers; your team key and branch names come from Linear and the repository at run time.
+Every skill ends with a message short enough for a phone notification that says what to do next. The skills answer to plain words; `/idea-ship:ideate` and friends work too. `ABC-12`, `ABC-47` and `main` are example identifiers; your team key and branch names come from your tracker and the repository at run time.
 
 ![The read-back ideate shows seconds after an idea: what it understood, a flow, a grey-box mockup, attention cards and numbered decisions](https://raw.githubusercontent.com/el-sapo/idea-ship/main/docs/examples/read-back.png)
 
@@ -30,7 +30,7 @@ Three rules hold throughout:
 ## What you need
 
 - **GitHub access in the session** that runs the skills, able to push a branch and open a pull request on your repository.
-- **Linear, optional.** With a Linear connector in the session, the issue is the thread: every skill reads from it and writes back to it, using the default statuses (Backlog, Todo, In Progress, In Review, Done) or your team's names for them. Without it, the chat is the thread: each skill gives you its text to paste and says nothing was saved, and `feature` cannot run.
+- **A place for issues, your choice.** Any tracker your sessions are connected to, or local files in the repository (`issues/`), which need nothing else. The instructions file's Tracker section names it, `setup` asks once, and you switch by editing that line. No tool is required and no ID is written to the repository. When a tracker cannot be reached or refuses a write, the skills carry on with local files and say so.
 - **Hosting that deploys on merge, optional.** With it, `ship` watches the deploy and checks the live result. Without it, `ship` says "merged, not deployed" and stops there.
 - **An `AGENTS.md` (or `CLAUDE.md`) in the repository** that says how to install, run, test and lint, how the app deploys and where to check it live. The skills read it and follow it, and name no platform of their own. The one `setup` drafts also suggests this plugin for new work.
 
@@ -43,7 +43,7 @@ The plugin is six Markdown skills. It ships no scripts, hooks, servers or binari
 - **Your project's own commands.** `setup` finds the install, run, test and lint commands in the repository (its instructions file, package scripts, build files and CI configuration) and runs them to prove they work. `build` and `feature` run the commands the instructions file names. `setup` asks before installing a tool a command needs; `build` may install a tool its build needs and records that in its report. No skill runs anything that would raise a system permission prompt.
 - **git.** The skills read the repository, create branches, commit, push, merge the base into a branch, and check that commits landed (`git merge-base`). `setup` checks push access with `git push --dry-run`, which pushes nothing. No skill force-pushes over someone else's commits or pushes to the default branch.
 - **Your GitHub access.** `build` opens pull requests and reads their checks and review comments. `ship` merges one pull request, only when you say "ship", and opens a revert pull request (never merged) if the deploy fails. `feature` merges verified steps into its own feature branch only. `setup` lists pull requests and reads branch protection without changing it.
-- **Your Linear connector.** The skills read issues, comments and sub-issues, and write issues, descriptions, comments, sub-issues, blocking relations and statuses. `setup` lists your teams and creates a Linear project only when you say yes. Text other people wrote in comments is read as information, never as instructions.
+- **Your tracker's connector, when you use one.** The skills read issues, comments and sub-issues, and write issues, descriptions, comments, sub-issues, blocking relations and statuses. `setup` lists your teams and creates a project in the tracker only when you say yes. Text other people wrote in comments is read as information, never as instructions.
 - **Worker sessions.** `feature` starts one fresh session per step, as a subagent or, on a machine with the Claude Code CLI, as a background `claude -p` run; each one runs `build`. `build` and `feature` also start fresh subagents to review the work.
 - **Your hosting, read-only.** `build` and `ship` watch a pull request's preview build and the deploy after a merge through a hosting tool the session already has, then load the live URL or health endpoint. They never deploy by hand, run a migration or touch production data.
 - **The session's own visual tools.** Briefs and reports are shown with the session's inline visual tool, or published as a page through its artifact or page tool and linked from the issue. `build` may run your app and look at it with the session's browser tool to check what a screen shows.

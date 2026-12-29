@@ -2,6 +2,17 @@
 
 The plugin version lives in `plugins/idea-ship/.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json`; the three move together.
 
+## 0.8.0 (2026-12-29)
+
+The skills no longer depend on one tracker. The issue is the thread, wherever the project keeps its issues.
+
+- All skills: no tracker is named. The instructions file's Tracker section says where issues live: a tracker the session is connected to, or local files in the repository (`issues/`, committed on the issue's branch).
+- All skills: a tracker that cannot be reached or refuses a write, such as at a plan's limit, no longer stops the work or sends it to the chat. The skill carries on with local files and says so in the ping. The chat is the fallback only when there is no checkout either.
+- `feature`: runs with local issue files; it stops only when the issues can be read nowhere.
+- `setup`: asks where issues live, with the readable tracker as the default and local files otherwise. The Tracker section names the tool and no ID; a team or project name goes in only on the owner's yes. The owner switches tracker by editing that line.
+- `setup`: the New work section says the skills work with any tracker, so a tracker problem is no reason to skip them.
+- Local files are new and have had no dry runs yet.
+
 ## 0.7.0 (2026-12-27)
 
 The instructions file `setup` proposes now suggests this plugin for new work.

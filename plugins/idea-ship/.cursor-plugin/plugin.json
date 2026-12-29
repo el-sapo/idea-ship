@@ -1,13 +1,13 @@
 {
   "name": "idea-ship",
-  "version": "0.7.0",
-  "description": "The factory loop: setup once per project, then ideate, spec, build, ship, and feature to run a whole feature. The Linear issue is the thread, sessions are disposable, and you step in at most four times per ticket.",
+  "version": "0.8.0",
+  "description": "The factory loop: setup once per project, then ideate, spec, build, ship, and feature to run a whole feature. The issue is the thread, in any tracker or as local files, sessions are disposable, and you step in at most four times per ticket.",
   "author": {
     "name": "Federico Lagarmilla"
   },
   "homepage": "https://github.com/el-sapo/idea-ship/tree/main/plugins/idea-ship",
   "repository": "https://github.com/el-sapo/idea-ship",
   "license": "MIT",
-  "keywords": ["sdlc", "linear", "github", "pull-request", "agents", "workflow"],
+  "keywords": ["sdlc", "issue-tracker", "github", "pull-request", "agents", "workflow"],
   "skills": "./skills/"
 }

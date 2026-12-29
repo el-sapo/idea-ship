@@ -12,7 +12,7 @@ The skills under `plugins/idea-ship/skills/` are the canonical text. Copies save
 - No em dashes. Use a comma, a colon or a full stop.
 - Wrap the front matter `description` in single quotes, and write an apostrophe inside it twice (`''`). A description nearly always has a colon, and an unquoted value with a colon is not valid YAML: some readers accept it, a strict one cannot read the skill.
 - Stay under 500 lines per skill. A skill that needs more is two skills.
-- A change in what a skill writes to Linear (a template, a section name) is a change every other skill reads. Check `build` reads what `spec` writes, `ship` reads what `build` writes, and `feature` reads all three. The same goes for the instructions file: when `build` or `ship` starts reading something new from it, `setup`'s template needs a section for it.
+- A change in what a skill writes to the issue (a template, a section name) is a change every other skill reads. Check `build` reads what `spec` writes, `ship` reads what `build` writes, and `feature` reads all three. The same goes for the instructions file: when `build` or `ship` starts reading something new from it, `setup`'s template needs a section for it.
 
 ## Before a commit
 
@@ -30,7 +30,7 @@ Dry runs with fresh agents are the cheapest test: give a fresh session the chang
 
 ## What does not belong here
 
-Project-specific instructions (a stack, a repository's conventions) belong in that project's instructions file. Specs and plans belong in Linear and in ignored scratch folders. Third-party skills are not copied in, and no platform (hosting, CI, a store) is named in a skill.
+Project-specific instructions (a stack, a repository's conventions) belong in that project's instructions file. Specs and plans belong on the issue and in ignored scratch folders. Third-party skills are not copied in, and no platform (hosting, CI, a store, a tracker) is named in a skill.
 
 A plugin folder holds only what a plugin directory accepts from any publisher: Markdown, plain text, JSON and YAML, and complete PNG, JPEG, GIF and WebP images. No SVG, script, program, font or other file type, no file that starts with `#!`, no system files such as `.DS_Store`, no symbolic links, no file names a Windows checkout cannot hold, no package manifests, lockfiles or package runners, nothing over 256 KiB except the images, and at most 512 files. Sources that are not one of those types, such as the mark's SVG, live outside `plugins/`. `python3 scripts/validate.py` checks all of it.
 

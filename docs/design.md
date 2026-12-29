@@ -16,13 +16,13 @@ A lean, repeatable way to take an idea to shipped code with agents doing most of
 
 ## The rule
 
-**The Linear issue is the thread, and sessions are disposable.** Every run in the loop starts by reading the issue and ends by writing to it; `setup`, which readies a project before there is an issue, ends with a report in the session instead. That one rule is what makes the rest work: any session can continue from the issue and the branch, so the orchestrator, a phone session and a terminal session are interchangeable.
+**The issue is the thread, and sessions are disposable.** Every run in the loop starts by reading the issue and ends by writing to it; `setup`, which readies a project before there is an issue, ends with a report in the session instead. That one rule is what makes the rest work: any session can continue from the issue and the branch, so the orchestrator, a phone session and a terminal session are interchangeable.
 
 ## Setup
 
-`setup` runs once per project, and again when asked, outside the four moments the person triggers. It readies the repo for the loop: it proves the install, run, test and lint commands by running them, asks only how the app deploys and where to check it live, checks the connections and the Linear team, project and statuses, and reports ready or what is missing and where to fix it. It remembers nothing between runs, so a re-run checks everything again and, on a ready repo, changes nothing beyond offering the New work section when the file lacks it.
+`setup` runs once per project, and again when asked, outside the four moments the person triggers. It readies the repo for the loop: it proves the install, run, test and lint commands by running them, asks only how the app deploys and where to check it live, checks the connections and the tracker, project and statuses, and reports ready or what is missing and where to fix it. It remembers nothing between runs, so a re-run checks everything again and, on a ready repo, changes nothing beyond offering the New work section when the file lacks it.
 
-The instructions file is what every later agent obeys, so a change to it is a change to every agent. That is why setup never writes it directly: it proposes the file, or only the sections an existing one is missing, as a pull request the owner merges, and it never rewrites what is already there. The owner stays the only one who changes the file, and the pull request also proves the session can push and open one, which `build` depends on. When a harness blocks the write, setup gives the draft in chat for the owner to commit. The file also suggests the plugin for new work, because an agent that was never told about the skills starts coding without them. Setup verifies connections without creating them and reads branch protection without setting it, because accounts and repository settings are the owner's to grant, and a session should not hold admin rights. No tracker is not a gap: setup suggests connecting Linear each time it runs, and the repo can still be ready. Setup is the one place that suggests a tracker; the other skills never ask for one.
+The instructions file is what every later agent obeys, so a change to it is a change to every agent. That is why setup never writes it directly: it proposes the file, or only the sections an existing one is missing, as a pull request the owner merges, and it never rewrites what is already there. The owner stays the only one who changes the file, and the pull request also proves the session can push and open one, which `build` depends on. When a harness blocks the write, setup gives the draft in chat for the owner to commit. The file also suggests the plugin for new work, because an agent that was never told about the skills starts coding without them. Setup verifies connections without creating them and reads branch protection without setting it, because accounts and repository settings are the owner's to grant, and a session should not hold admin rights. No tracker is not a gap: setup suggests connecting the tracker each time it runs, and the repo can still be ready. Setup is the one place that suggests a tracker; the other skills never ask for one.
 
 ## The loop
 
@@ -35,7 +35,7 @@ One skill per stage. The person speaks, the agent works alone, and the result la
 | 3 | "Code ABC-12" | `build` | Branch, plan, tests first, code, review, verification, pull request | A report comment with evidence per check | In Review |
 | 4 | "Ship ABC-12" | `ship` | Checks it is ready, merges, watches the deploy, checks it live | A close-out comment with what is next and factory notes | Done |
 
-Every status where an issue rests (Backlog, Todo, In Review) is the person's turn. In Progress means an agent is working. Linear's default statuses are enough; nothing custom is needed.
+Every status where an issue rests (Backlog, Todo, In Review) is the person's turn. In Progress means an agent is working. A tracker's default statuses are enough; nothing custom is needed.
 
 ## Lanes
 
@@ -81,7 +81,7 @@ The worker mapping: low complexity runs Opus at medium effort, medium at high, h
 - **The spec is larger than one pull request.** `spec` splits it into sub-issues in build order. Each `build` run does one, or `feature` runs them all. `ship` names the next unblocked one and closes the parent when all are Done.
 - **Build has to stop.** It pushes the branch as it is and posts a Handoff comment (Done, Open, Check, Next). The issue stays In Progress, and the next session continues from the issue and the branch.
 - **The deploy fails.** `ship` finds out what users see, opens a revert pull request without merging it, posts "Not live" and pings at once. The issue stays In Review. Reverting is the person's call.
-- **A merge has to be proven.** After any merge, `ship` and `feature` check `git merge-base --is-ancestor`. A pull request's merged state is not proof that the commits reached the branch the person expects, and Linear moves an issue to Done on a merge into any branch.
+- **A merge has to be proven.** After any merge, `ship` and `feature` check `git merge-base --is-ancestor`. A pull request's merged state is not proof that the commits reached the branch the person expects, and the tracker moves an issue to Done on a merge into any branch.
 - **The session is on the person's machine.** Installing a tool the build needs is a decision to record. Anything that would put a system permission prompt on their screen is a stop. The report says where the session ran.
 
 ## How agents present things
@@ -111,7 +111,7 @@ The test for whether something earns a card: would the person be surprised or an
 | No issue yet: the project is not set up | Setup's report and its pull request | "setup", then merge | The instructions every agent follows |
 | Not filed yet | The read-back, if they are still there | The idea | Starting the work |
 | Backlog | The options page | "1 B, 2 ok, A. Spec it" | The direction. Skipped on the fast lane |
-| Todo | The spec in Linear, which they can edit | "Code ABC-12" | What gets built. This is where their time pays off most |
+| Todo | The spec in the tracker, which they can edit | "Code ABC-12" | What gets built. This is where their time pays off most |
 | Feature plan | Steps, workers, reviewers, stop line, holds | "go", or "3: after step 2, go" | How far the orchestrator goes |
 | In Review | The pull request, the preview and the report | "Ship ABC-12", or the changes they want | The merge, which is also the deploy |
 | In Review, a feature's parent | The final pull request, the preview and the "Feature built" report | "Ship ABC-47", or changes on a step | The merge of the whole feature, which is the deploy |
@@ -125,33 +125,33 @@ The production rule has one shape of exception, and it is not a rule change: whe
 
 ## What each step generates
 
-Decisions and reports live on the Linear issue. Only code is committed, plus the instructions file that `setup` proposes for the owner to merge.
+Decisions and reports live on the issue. Only code is committed, plus the instructions file that `setup` proposes for the owner to merge.
 
 | Skill | Output | Where it lives |
 |---|---|---|
 | `setup` | Report: ready, or what is missing and where to fix it | Inline in the chat |
 | `setup` | Instructions-file pull request | GitHub, left for the owner to merge |
-| `setup` | A Linear project for the repository, only on the owner's yes | Linear |
+| `setup` | A project in the tracker for the repository, only on the owner's yes | The tracker |
 | `ideate` | Visual read-back | Inline in the chat |
 | `ideate` | Options page | A published page, linked from the issue |
-| `ideate` | The issue: options, a ready spec, or a parked note | Linear, assigned to the person |
-| `spec` | Spec: Goal, Decision, Scope, Flow, Needs attention, Done when, Plan, Decisions | Linear, as the issue description |
-| `spec` | "Options considered" comment | Linear |
-| `spec` | Sub-issues in build order, only when larger than one pull request | Linear |
+| `ideate` | The issue: options, a ready spec, or a parked note | The tracker, assigned to the person |
+| `spec` | Spec: Goal, Decision, Scope, Flow, Needs attention, Done when, Plan, Decisions | The tracker, as the issue description |
+| `spec` | "Options considered" comment | The tracker |
+| `spec` | Sub-issues in build order, only when larger than one pull request | The tracker |
 | `spec` | Attention page, only when something needs the person's eyes | A published page or inline |
 | `build` | Spec copy and task plan | `.factory/plans/` in the working copy, ignored by git, never committed |
 | `build` | Branch, code and tests | GitHub, committed |
 | `build` | Pull request | GitHub |
-| `build` | Report: Built, Checks, Needs attention, Decisions, Follow-ups | A Linear comment, plus a visual report page |
-| `build` | Follow-up issues for problems outside the scope | Linear, Backlog |
-| `build` | Handoff comment, only if it has to stop | Linear |
-| `feature` | "Feature plan" comment and a visual plan | Linear, on the parent |
+| `build` | Report: Built, Checks, Needs attention, Decisions, Follow-ups | A comment on the issue, plus a visual report page |
+| `build` | Follow-up issues for problems outside the scope | The tracker, Backlog |
+| `build` | Handoff comment, only if it has to stop | The tracker |
+| `feature` | "Feature plan" comment and a visual plan | The tracker, on the parent |
 | `feature` | Feature branch, with the verified steps merged into it | GitHub |
-| `feature` | "Feature run" comment, updated per step | Linear, on the parent |
+| `feature` | "Feature run" comment, updated per step | The tracker, on the parent |
 | `feature` | The final pull request, feature branch into integration branch | GitHub |
-| `feature` | "Feature built" report | Linear, on the parent |
+| `feature` | "Feature built" report | The tracker, on the parent |
 | `ship` | Merge | GitHub |
-| `ship` | Close-out: Shipped, Checked live, Answers, Next, Factory notes | A Linear comment |
+| `ship` | Close-out: Shipped, Checked live, Answers, Next, Factory notes | A comment on the issue |
 | `ship` | Revert pull request, only if the deploy fails | GitHub, left unmerged |
 
 Factory notes are one line for anything that made a ticket harder than it should have been. They are the raw material for improving the skills. Nothing reads them yet; see Parked below.
@@ -173,10 +173,10 @@ Factory notes are one line for anything that made a ticket harder than it should
 |---|---|---|
 | Four moments the person triggers, one skill each | Seven stations and a core plugin with tracker, version-control and stack adapters | Too heavy, and the core plugin was unclear |
 | An async, phone-first flow | A set of terminal commands for a team | It is how the work actually happens. The team layer is parked |
-| The Linear issue carries everything | A handoff command or note | Every run already ends by writing to the issue |
+| The issue carries everything | A handoff command or note | Every run already ends by writing to the issue |
 | The agent decides the depth | Fixed limits (one sentence, a word count) | Not every ticket is that small |
 | No fixed look for the pages | A style template | Loose over strict; correct when needed |
-| The spec stays in Linear, never in the repository | Living specs in the repository | Linear already holds the spec; a second home would be a second truth |
+| The spec stays on the issue, never in a second document | Living specs beside the code | The issue already holds the spec; a second home would be a second truth |
 | `build` keeps its own discipline: tests first, a fresh reviewer, evidence | Copies of third-party execution skills in every repository | The by-hand path was enough on every real run, and the copies added a dependency and a version to track |
 | Platform facts live in the repository's instructions file; the skills name no platform | Deploy steps or platform adapters inside the skills | Every app deploys differently, and a platform written into a skill breaks the next app |
 | Agents never edit a repository's instructions file; setup's one route is a pull request the owner merges | The agent adding to it | An agent's attempt was blocked as instruction poisoning in a test, and it should be |
@@ -184,6 +184,7 @@ Factory notes are one line for anything that made a ticket harder than it should
 | The instructions file suggests the plugin for new work | A rule that every code change goes through it, or no mention | A release was built without the skills because nothing in its repository mentioned them; a suggestion fixes that and leaves the choice to the owner, so a file without it is still ready |
 | `setup` checks branch protection and recommends a rule | `setup` setting it | It needs admin rights, and it is the owner's choice |
 | `setup` suggests a tracker on its own runs and never blocks on it | A missing tracker as a gap, or a reminder from every skill on every run | The skills already fall back to the chat; setup is the place to suggest one, and only there |
+| No tracker is named; the instructions file says where issues live, and local files are the fallback | One tracker written into every skill, with the chat as the only fallback | A full or disconnected tracker stopped the loop, and agents dropped the skills for it |
 | A fast lane in `ideate` | Every idea going through options and a spec turn | Taken from Warp Factories' triage step (implement, spec or wait) |
 | Visual proof in `build` stays a soft rule | Making it mandatory | Production is a single person for now |
 | No scoring of runs | Two facts recorded on each close-out | It would make the flow more complex |
@@ -200,7 +201,7 @@ Thought through and not built:
 
 - **A skill that reads the factory notes.** `ship` writes one line per friction on every close-out, and nothing reads them. A skill could read those notes and the owner's corrections across recent issues and propose skill edits. A necessity for any factory in the long run, and a token cost, so a nice-to-have for now.
 - **A team layer for three to five developers.** Ticket ownership and a limit on work in progress, one teammate's review after the agent's, autonomy levels per repository, a release step.
-- **Other trackers.** The issue templates are Linear-shaped. A tracker adapter would let the same skills read and write another tool; until then the chat fallback is the only alternative.
+- **Local files.** Issues as local files are new in 0.8.0 and have had no dry runs yet; the templates were first written for a hosted tracker.
 - **Parallel steps in `feature`.** `feature` runs steps one at a time. Independent sub-issues could run at once, on separate files.
 
 Considered and declined: mandatory visual proof in `build`; scoring each run; benchmarks re-run when a skill changes; a foreman agent that routes work (the person is the router).
