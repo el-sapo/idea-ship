@@ -1,6 +1,6 @@
 # Idea Ship
 
-A lean software factory for solo builders and small teams. Six agent skills: `setup` readies a project once, and five carry a ticket from a spoken idea to a merged pull request. The Linear issue is the thread, sessions are disposable, and you step in at most four times per ticket.
+A lean software factory for solo builders and small teams. Six agent skills: `setup` readies a project once, and five carry a ticket from a spoken idea to a merged pull request. The issue is the thread, in whatever tracker you use or as local files, sessions are disposable, and you step in at most four times per ticket.
 
 Built for people who do not want enterprise process but do want a process: no story points, no test-case tables, no retros. A loop, evidence for every claim, and agents that speak up about what needs your attention.
 
@@ -85,7 +85,7 @@ The plugin is for sharing the process with a team or a friend; your account or t
 ## What you need
 
 - **GitHub** in the sessions that run the skills.
-- **Linear, if you want the issue to be the thread**, with the default statuses (Backlog, Todo, In Progress, In Review, Done), the GitHub integration on so branches link to issues, and a Linear connector in the sessions. Nothing custom. Without it the chat is the thread: each skill gives you its text to paste, and `feature` cannot run. `setup` suggests connecting it without holding back a Ready; no other skill asks.
+- **A place for issues, your choice.** Any tracker your sessions are connected to, or local files in the repository (`issues/`), which need nothing else. The instructions file's Tracker section names it, `setup` asks once, and you switch by editing that line. No tool is required and no ID is written to the repository. When a tracker cannot be reached or refuses a write, the skills carry on with local files and say so. With a tracker, the default statuses (Backlog, Todo, In Progress, In Review, Done) are enough, and its integration with the code host lets branches link to issues.
 - **Hosting that deploys on merge** and builds a preview per pull request, for `ship` to watch. Without it, `ship` says "merged, not deployed" and stops there.
 - **An `AGENTS.md` in the repository** that says how to install, run, test and lint, and how the app deploys and where to check it live. The skills read it and follow it, and they name no platform of their own. Every agent obeys it, so `setup` only proposes it, as a pull request you merge; after that, keeping it right is yours. The draft also suggests this plugin for new work; you can decline that part.
 - **A session that can run the project.** A cloud session cannot build native apps or grant device permissions; for those, run the session on your machine. The skills say what each situation leaves to you.
@@ -96,8 +96,8 @@ Say "setup" once in the repository and it checks what a session can see of this 
 
 | Skill | Trigger | Job |
 |---|---|---|
-| [`setup`](plugins/idea-ship/skills/setup/SKILL.md) | "setup" | Once per project, outside the loop: proves the install, run, test and lint commands by running them, checks Linear and every connection, proposes `AGENTS.md` as a pull request you merge, and reports ready or what is missing and where to fix it. Offers a first ticket. Never creates a repository, a team or hosting |
-| [`ideate`](plugins/idea-ship/skills/ideate/SKILL.md) | an idea | A visual brief you can steer from a phone, then two or three options on a Linear issue, or a ready spec on the fast lane |
+| [`setup`](plugins/idea-ship/skills/setup/SKILL.md) | "setup" | Once per project, outside the loop: proves the install, run, test and lint commands by running them, checks the tracker and every connection, proposes `AGENTS.md` as a pull request you merge, and reports ready or what is missing and where to fix it. Offers a first ticket. Never creates a repository, a team or hosting |
+| [`ideate`](plugins/idea-ship/skills/ideate/SKILL.md) | an idea | A visual brief you can steer from a phone, then two or three options on an issue, or a ready spec on the fast lane |
 | [`spec`](plugins/idea-ship/skills/spec/SKILL.md) | "spec it" | A lean, buildable spec in the same issue: binary checks with how to verify them, real file names, a default for every open decision, sub-issues when it is more than one pull request |
 | [`build`](plugins/idea-ship/skills/build/SKILL.md) | "code ABC-12" | A pull request built carefully and unattended: tests first, a fresh reviewer, evidence per check, a report on the issue. Never merges |
 | [`ship`](plugins/idea-ship/skills/ship/SKILL.md) | "ship ABC-12" | Readiness checks, merge, watch the deploy, check it live, close out. One approval covers one pull request |
@@ -113,7 +113,7 @@ Every skill flags the same things, each as its own card with tags for complexity
 |---|---|---|
 | No issue yet: the project is not set up | Setup's report and its `AGENTS.md` pull request | The instructions every agent follows |
 | Backlog | The options page: options, attention cards, numbered decisions | The direction |
-| Todo | The spec in Linear, which you can edit | What gets built. This is where your time pays off most |
+| Todo | The spec on the issue, which you can edit | What gets built. This is where your time pays off most |
 | In Review | The pull request, the preview, the report with evidence per check | The merge, which is also the deploy |
 | Feature plan | Steps, worker and reviewers per step, where the run stops | How far the orchestrator goes |
 | In Review, a feature | The final pull request and the "Feature built" report | The merge of the whole feature, which is the deploy |
@@ -122,11 +122,11 @@ Agents stop on their own for an irreversible operation, anything touching secret
 
 ## Principles
 
-- **The Linear issue is the thread.** Every run in the loop starts by reading the issue and ends by writing to it. Nobody has to find a chat again. `setup` runs before there is an issue and ends with a report in the session.
+- **The issue is the thread.** Every run in the loop starts by reading the issue and ends by writing to it. Nobody has to find a chat again. `setup` runs before there is an issue and ends with a report in the session.
 - **Pictures steer faster than paragraphs.** The first answer to an idea is a visual brief, laid out for a phone.
 - **Depth follows the idea.** The agent decides how much to show and how to size the work.
 - **Evidence, not claims.** A check has passed only when something was run and seen to pass. Checks only you can run are counted apart.
-- **Only code is committed.** Specs stay in Linear, plans stay in ignored scratch folders. The one exception is the instructions file, which `setup` proposes and you merge.
+- **Only code is committed.** Specs stay on the issue, plans stay in ignored scratch folders. The exceptions are the instructions file, which `setup` proposes and you merge, and the issue files when you keep issues as local files.
 - **Decide what you can, stop for what you must.** A question with a recorded default never blocks a build.
 
 [docs/design.md](docs/design.md) has the full design: lanes, templates, what each step generates, and the decisions with what was rejected. [docs/setup.md](docs/setup.md) covers installing the plugin, connecting your accounts and running `setup`. [docs/factory-flow.en.html](docs/factory-flow.en.html) is an animated one-page explainer of the line, also in Spanish as [docs/factory-flow.es.html](docs/factory-flow.es.html); open it in a browser.

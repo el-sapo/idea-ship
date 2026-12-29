@@ -1,18 +1,18 @@
 ---
 name: build
-description: 'Use when the user says "code it" or "build ABC-12", or asks for changes to work in review: build a specced Linear issue into a pull request, carefully and unattended, then report on the issue.'
+description: 'Use when the user says "code it" or "build ABC-12", or asks for changes to work in review: build a specced issue into a pull request, carefully and unattended, then report on the issue.'
 ---
 
 # Build
 
-The user approved a spec on a Linear issue and wants it built while they are away. Work from the issue alone, build carefully, prove each check, open a pull request, and leave a report on the issue that they can review on a phone. The user merges. You never do.
+The user approved a spec on an issue and wants it built while they are away. Work from the issue alone, build carefully, prove each check, open a pull request, and leave a report on the issue that they can review on a phone. The user merges. You never do.
 
 Five principles explain the rules below:
 
-- **The Linear issue is the thread.** The issue is the input, and the pull request plus a report on the issue are the output. A later session must be able to continue from the issue and the branch alone.
+- **The issue is the thread.** The issue is the input, and the pull request plus a report on the issue are the output. A later session must be able to continue from the issue and the branch alone.
 - **Careful beats cheap.** This step may spend more to be right: tests first, a fresh reviewer, evidence for every claim.
 - **Evidence, not claims.** A check has passed only when you ran something and saw it pass.
-- **Only code is committed.** The spec stays in Linear. Plans, ledgers and notes stay in ignored scratch folders.
+- **Only code is committed.** The spec stays on the issue; issue files are the one exception, when the project keeps its issues as local files. Plans, ledgers and notes stay in ignored scratch folders.
 - **Decide what you can, stop for what you must.** A question with a recorded default never stops the build. The short list under "When to stop" does.
 
 ## 1. Start from the issue
@@ -42,7 +42,7 @@ Check these before writing code, and report exactly what is missing instead of g
 
 This step runs unattended, so the questions a person at the keyboard would be asked are answered here, once, for every run:
 
-- The design is approved on the Linear issue. Do not brainstorm or write design documents.
+- The design is approved on the issue. Do not brainstorm or write design documents.
 - The plan goes in `.factory/plans/`, which git ignores. Do not wait for a plan review.
 - Execute with a fresh implementer subagent per task. If there is no subagent tool, execute inline.
 - Work in place on the branch, in the worktree the prompt names if it names one. Do not create a worktree.
@@ -53,11 +53,11 @@ If the repo's agent instructions file (AGENTS.md or CLAUDE.md) says otherwise on
 
 ## 4. Branch and plan
 
-Create the branch with the name Linear suggests for the issue, so the pull request links itself to the issue. Otherwise use the identifier and a short slug, for example `abc-12-venue-sign-in`. Start it from the branch the prompt names, when an orchestrator names one (a feature branch, or the previous step's branch), otherwise from the default branch.
+Create the branch with the name the tracker suggests for the issue, so the pull request links itself to the issue. With local files the issue's branch already exists, because its file was committed there: continue on it. Otherwise use the identifier and a short slug, for example `abc-12-venue-sign-in`. Start it from the branch the prompt names, when an orchestrator names one (a feature branch, or the previous step's branch), otherwise from the default branch.
 
 Make `.factory/plans/` ignore itself by putting a `.gitignore` containing `*` inside it.
 
-Subagents cannot open Linear, so save the spec text as `.factory/plans/<identifier>-spec.md`. Then write the task plan to `.factory/plans/<identifier>.md` from the spec's Scope, Plan, Done when and Needs attention, as a numbered list of small tasks, each with the files it touches and the test that proves it:
+Subagents may not reach the tracker, so save the spec text as `.factory/plans/<identifier>-spec.md`. Then write the task plan to `.factory/plans/<identifier>.md` from the spec's Scope, Plan, Done when and Needs attention, as a numbered list of small tasks, each with the files it touches and the test that proves it:
 
 - Every Done when check that can be automated becomes a named test in the plan.
 - Every attention item with a high risk of breaking gets a test that would catch the break.
@@ -143,4 +143,8 @@ A secret the spec does need is never asked for in chat. Ask the user to put it i
 
 If you have to stop before the pull request exists, push the branch as it is and post a comment titled "Handoff" with four lines: Done, Open, Check (how to verify what exists) and Next (the first thing to do). Leave the issue In Progress.
 
-If Linear is not connected, the chat replaces the issue: give the report ready to paste, list what you could not save, and say so in the ping.
+## Where the issue lives
+
+The instructions file's Tracker section names it: a tracker the session is connected to, or local files. With local files, an issue is one Markdown file in the folder that section names (`issues/` when it names none), called `<identifier>-<slug>.md`, with a `Status:` line at the top; a comment is a dated section added at the end, and a sub-issue is its own file that names its parent. Commit the file on the issue's branch and push it, so the next session finds it there and the merge brings it to the default branch with the code. When the file has no Tracker section, use the tracker the session can reach, otherwise local files.
+
+A tracker problem never stops the skill. When the tracker cannot be reached or refuses a write (not connected, a plan's limit), carry on with local files and say so in the ping. With local files, the report is a dated section in the issue's file, committed with the work. With no way to write it at all, give the report ready to paste, list what you could not save, and say so in the ping.

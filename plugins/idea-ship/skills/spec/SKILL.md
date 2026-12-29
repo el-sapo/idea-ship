@@ -1,17 +1,17 @@
 ---
 name: spec
-description: 'Use when the user picks from an idea''s options or says "spec it" or "build the spec": write a lean, buildable spec with flagged risks into the same Linear issue, before any code.'
+description: 'Use when the user picks from an idea''s options or says "spec it" or "build the spec": write a lean, buildable spec with flagged risks into the same issue, before any code.'
 ---
 
 # Spec
 
-The user has looked at the options on a Linear issue and tells you what they like. Write the spec into that same issue, so they can review and edit it in Linear and a later agent can build from the issue alone.
+The user has looked at the options on an issue and tells you what they like. Write the spec into that same issue, so they can review and edit it there and a later agent can build from the issue alone.
 
 The spec has two readers: the user, who approves it on a phone, and a coding agent that will work unattended with no access to this conversation. Three principles follow from that:
 
 - **Depth follows the change.** You decide how long the spec is. A small change is one screen of text. A change with several moving parts earns more diagrams, more checks and more detail, placed where the build would otherwise have to guess.
 - **Loud about what needs attention, quiet about the rest.** Flag what the user would regret hearing about late, and nothing else.
-- **The Linear issue is the thread.** Sessions are disposable. Whatever the build needs is on the issue.
+- **The issue is the thread.** Sessions are disposable. Whatever the build needs is on the issue.
 
 ## 1. Start from the issue
 
@@ -119,8 +119,12 @@ Move the issue, and any sub-issues, to the status that means ready to build (Tod
 
 If the spec has attention items or open decisions, show them to the user visually before the ping: one HTML page, phone first, with the build order when there are sub-issues, a card per attention item (title, tags coloured green, amber or red with the word printed, the before-and-after diagram or table, why it matters) and the decisions numbered so they can answer by number. The page shows what needs the user's eyes; it does not repeat the scope, plan or checks. Use the session's inline visual tool, or publish a page and link it from the issue. Without either, the issue's own Needs attention and Decisions sections are the presentation.
 
-End with a message short enough for a phone notification: the issue identifier and link, what was picked in one line, the total number of checks across the issue and its sub-issues, how many attention items and decisions are waiting, and the next step, which is to edit it in Linear and then say "code" with the identifier.
+End with a message short enough for a phone notification: the issue identifier and link, what was picked in one line, the total number of checks across the issue and its sub-issues, how many attention items and decisions are waiting, and the next step, which is to edit it on the issue and then say "code" with the identifier.
 
 Stop there and do not start coding. Reviewing the spec is the user's approval point, and it is where their time pays off most, because an unattended build is only as good as its checks.
 
-If Linear is not connected, the chat replaces the issue: give the spec and sub-issue text ready to paste, list what you could not save (the comment, the statuses, the blocking relations), and say in the ping that nothing was saved.
+## Where the issue lives
+
+The instructions file's Tracker section names it: a tracker the session is connected to, or local files. With local files, an issue is one Markdown file in the folder that section names (`issues/` when it names none), called `<identifier>-<slug>.md`, with a `Status:` line at the top; a comment is a dated section added at the end, and a sub-issue is its own file that names its parent. Commit the file on the issue's branch and push it, so the next session finds it there and the merge brings it to the default branch with the code. When the file has no Tracker section, use the tracker the session can reach, otherwise local files.
+
+A tracker problem never stops the skill. When the tracker cannot be reached or refuses a write (not connected, a plan's limit), carry on with local files and say so in the ping. With local files, the spec replaces the body of the issue's file, and sub-issue files go on the same branch. With no checkout to write to either, the chat replaces the issue: give the spec and sub-issue text ready to paste, list what you could not save (the comment, the statuses, the blocking relations), and say in the ping that nothing was saved.

@@ -1,18 +1,18 @@
 ---
 name: ideate
-description: 'Use whenever the user shares an idea to build or change, even by voice: reply with a visual brief, then file options on a Linear issue, or a ready-to-build spec when it is small and clear.'
+description: 'Use whenever the user shares an idea to build or change, even by voice: reply with a visual brief, then file options on an issue, or a ready-to-build spec when it is small and clear.'
 ---
 
 # Ideate
 
-The user gives an idea in a short session, often by voice while away from the desk, and then leaves. The job has two parts: show quickly how you understood the idea, so they can correct you while they are still there, then work alone until the idea sits on a Linear issue, as options to choose from or, when it is small and clear, as a spec that is ready to build.
+The user gives an idea in a short session, often by voice while away from the desk, and then leaves. The job has two parts: show quickly how you understood the idea, so they can correct you while they are still there, then work alone until the idea sits on an issue, as options to choose from or, when it is small and clear, as a spec that is ready to build.
 
 Four principles explain the rules below:
 
 - **Pictures steer faster than paragraphs.** The user decides from diagrams, mockups and tables on a phone. A wall of text delays the correction that saves the most work.
 - **Depth follows the idea.** You decide how much to show. A simple idea needs a sentence and one diagram. An idea with several moving parts earns more diagrams, a table, more sections. Add detail where a decision depends on it and cut it everywhere else.
 - **Loud about what needs attention, quiet about the rest.** If everything is flagged, the user learns to ignore flags.
-- **The Linear issue is the thread.** Nobody should have to reopen this session later. Anything worth keeping ends up on the issue; the chat is disposable.
+- **The issue is the thread.** Nobody should have to reopen this session later. Anything worth keeping ends up on the issue; the chat is disposable.
 
 ## The brief: how to present anything
 
@@ -90,7 +90,7 @@ On the parked lane there is nothing to explore: go to step 6.
 Gather only what changes the options or raises a flag:
 
 - **The code**, when a repository is attached or named: the README, the agent instructions file (AGENTS.md or CLAUDE.md), and the two or three areas the idea touches. Look for what the idea can reuse and for anything on the vocal list.
-- **Linear**: search for an issue on the same idea. If one exists, add to it instead of creating a duplicate.
+- **The tracker**: search for an issue on the same idea. If one exists, add to it instead of creating a duplicate.
 - **The user's notes**, when a knowledge base connector is available: read only, never write.
 
 Budget: about a dozen reads or searches. If a subagent tool is available, delegate the exploration and take back only the findings. Stop as soon as you can name the options.
@@ -142,9 +142,9 @@ Complexity: low · Risk of breaking: low
 
 If the `spec` skill is available, its rules for the spec text apply here too. These are the essentials, so the fast lane works without it.
 
-## 6. File it on Linear
+## 6. File the issue
 
-Create one issue, or update the existing one. Pick the team and project by matching the idea against the workspace's projects, and say which you chose under Open if it was a guess. Assign it to the user. Write in the language of the project's existing issues, or the user's language when you cannot tell.
+Create one issue, or update the existing one, where the project's issues live (see Where the issue lives). Pick the team and project by matching the idea against the workspace's projects, and say which you chose under Open if it was a guess. Assign it to the user. Write in the language of the project's existing issues, or the user's language when you cannot tell.
 
 Title: the outcome, verb first, for example `Let members export their invoices as PDF`.
 
@@ -194,16 +194,20 @@ Complexity: medium · Risk of breaking: medium · Leaves out: ...
 
 The issue has to stand on its own in words: someone reading only the issue can pick an option and answer the decisions, and a later agent can write the spec from it, or build from it on the fast lane.
 
-Do not draw everything twice. When a page was published, the page carries the pictures: keep one main flow on the issue as a Mermaid block, which Linear renders, give each attention item its title, tags, a line or two and the default, and leave mockups and secondary diagrams to the page. When no page was published, the issue carries the visuals itself: Mermaid for flows, tables as Markdown, and mockups as box-drawing wireframes in code blocks no wider than 36 characters, so they read on a phone. Write the description in one save.
+Do not draw everything twice. When a page was published, the page carries the pictures: keep one main flow on the issue as a Mermaid block, which most trackers render, give each attention item its title, tags, a line or two and the default, and leave mockups and secondary diagrams to the page. When no page was published, the issue carries the visuals itself: Mermaid for flows, tables as Markdown, and mockups as box-drawing wireframes in code blocks no wider than 36 characters, so they read on a phone. Write the description in one save.
 
-If Linear is not connected, the chat replaces the issue: present the brief in the chat, give the issue text ready to paste, and say in the ping that nothing was filed, in place of the identifier and link. Skip the steps that need Linear. When the brief and the issue text would be the same Markdown, send it once.
+## Where the issue lives
+
+The instructions file's Tracker section names it: a tracker the session is connected to, or local files. With local files, an issue is one Markdown file in the folder that section names (`issues/` when it names none), called `<identifier>-<slug>.md`, with a `Status:` line at the top; a comment is a dated section added at the end, and a sub-issue is its own file that names its parent. Commit the file on the issue's branch and push it, so the next session finds it there and the merge brings it to the default branch with the code. When the file has no Tracker section, use the tracker the session can reach, otherwise local files.
+
+A tracker problem never stops the skill. When the tracker cannot be reached or refuses a write (not connected, a plan's limit), carry on with local files and say so in the ping. A new local issue takes the next free number after the highest in the folder, with the prefix its files already use, and starts the issue's branch, named with the identifier and a short slug. With no checkout to write to either, the chat replaces the issue: present the brief in the chat, give the issue text ready to paste, and say in the ping that nothing was filed, in place of the identifier and link. When the brief and the issue text would be the same Markdown, send it once.
 
 ## 7. Ping
 
 End with a message short enough for a phone notification: the issue identifier and link, then what the lane calls for. If the lane or a default changed since the read-back, say so and why in one line.
 
 - **Options:** the link to the visual brief, the option names with the recommended one marked, how many decisions are waiting, and the next step, which is to answer by number and say "spec it".
-- **Fast:** that it took the fast lane and why, in a few words, the number of checks, and the next step, which is to look at the spec in Linear and say "code" with the identifier, or "options" to see alternatives first.
+- **Fast:** that it took the fast lane and why, in a few words, the number of checks, and the next step, which is to look at the spec on the issue and say "code" with the identifier, or "options" to see alternatives first.
 - **Parked:** what it is waiting for.
 
 Stop there. Never touch code here. On the options lane, do not write a spec or create sub-issues either: choosing the direction is the user's call. On the fast lane, the user's "code" is the approval, so the spec has to be something they can read in a minute.
